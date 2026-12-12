@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # LinkRead - MERN Stack Blogging Platform
 
 A full-featured blogging and reading platform built with the MERN stack, enabling users to create, share, and engage with blog posts in a modern, responsive interface.
@@ -24,7 +23,7 @@ A full-featured blogging and reading platform built with the MERN stack, enablin
 - [Test Credentials](#test-credentials)
 - [Team Members & Responsibilities](#team-members--responsibilities)
 - [Future Scope](#future-scope)
-- [License](#license)
+- [Acknowledgments & License](#acknowledgments--license)
 
 ## Project Overview
 
@@ -114,20 +113,20 @@ Built using the MERN stack (MongoDB, Express.js, React.js, Node.js), LinkRead co
 LinkRead follows a classic three-tier MERN architecture:
 
 1. **Client Layer (React Frontend)**
-   - Handles user interface and interactions
-   - Manages application state and routing
-   - Sends HTTP requests to the backend API
+  - Handles user interface and interactions
+  - Manages application state and routing
+  - Sends HTTP requests to the backend API
 
 2. **Server Layer (Express Backend)**
-   - Processes API requests from the frontend
-   - Implements business logic and validation
-   - Manages authentication and authorization
-   - Interacts with the database
+  - Processes API requests from the frontend
+  - Implements business logic and validation
+  - Manages authentication and authorization
+  - Interacts with the database
 
 3. **Database Layer (MongoDB)**
-   - Stores all application data (users, posts, comments, etc.)
-   - Handles data persistence and retrieval
-   - Manages relationships between entities
+  - Stores all application data (users, posts, comments, etc.)
+  - Handles data persistence and retrieval
+  - Manages relationships between entities
 
 ### Request Flow Examples
 
@@ -412,7 +411,7 @@ Before you begin, ensure you have the following installed:
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/LinkRead.git
+git clone [https://github.com/jahnavi030704/LinkRead.git](https://github.com/jahnavi030704/LinkRead.git)
 
 # Navigate to the project directory
 cd LinkRead
@@ -467,9 +466,9 @@ cd LinkRead
    ```
 
 3. **(Optional) Configure API base URL:**
-   - The API base URL is configured in `src/api.js`
-   - Default is `http://localhost:8001/api`
-   - Modify if your backend runs on a different port
+  - The API base URL is configured in `src/api.js`
+  - Default is `http://localhost:8001/api`
+  - Modify if your backend runs on a different port
 
 4. **Start the frontend development server:**
    ```bash
@@ -481,8 +480,8 @@ cd LinkRead
 ### Running the Application
 
 1. **Ensure both servers are running:**
-   - Backend: `http://localhost:8001`
-   - Frontend: `http://localhost:5173`
+  - Backend: `http://localhost:8001`
+  - Frontend: `http://localhost:5173`
 
 2. **Open your browser** and navigate to:
    ```
@@ -490,11 +489,11 @@ cd LinkRead
    ```
 
 3. **You can now:**
-   - Register a new account
-   - Log in with existing credentials (see [Test Credentials](#test-credentials))
-   - Create and publish blog posts
-   - Browse posts on the home page
-   - View user profiles
+  - Register a new account
+  - Log in with existing credentials (see [Test Credentials](#test-credentials))
+  - Create and publish blog posts
+  - Browse posts on the home page
+  - View user profiles
 
 ### Important Notes
 
@@ -581,40 +580,40 @@ The backend is built with **Express.js**, a minimal and flexible Node.js web app
 #### Core Features
 
 1. **User Management** (`userController.js`)
-   - Get user profile information
-   - Update user profile (username, bio, profile picture)
-   - Track user statistics (post count, streak)
+  - Get user profile information
+  - Update user profile (username, bio, profile picture)
+  - Track user statistics (post count, streak)
 
 2. **Post Management** (`postController.js`)
-   - Create new posts with rich content
-   - Update existing posts (author-only)
-   - Delete posts (author-only)
-   - Get all posts with pagination and filtering
-   - Search posts by title, content, or tags
-   - Upvote/downvote functionality
-   - Draft saving and publishing
+  - Create new posts with rich content
+  - Update existing posts (author-only)
+  - Delete posts (author-only)
+  - Get all posts with pagination and filtering
+  - Search posts by title, content, or tags
+  - Upvote/downvote functionality
+  - Draft saving and publishing
 
 3. **Comment System** (`commentController.js`)
-   - Create comments on posts
-   - Threaded/nested comments (replies)
-   - Upvote comments
-   - Delete comments (author or post owner)
+  - Create comments on posts
+  - Threaded/nested comments (replies)
+  - Upvote comments
+  - Delete comments (author or post owner)
 
 4. **Reporting System** (`reportController.js`)
-   - Report inappropriate posts or comments
-   - Track report status (Pending, Reviewed, Resolved)
-   - Admin moderation capabilities
+  - Report inappropriate posts or comments
+  - Track report status (Pending, Reviewed, Resolved)
+  - Admin moderation capabilities
 
 5. **Community Features** (`threadController.js`)
-   - Create and manage threads/communities
-   - Moderator permissions
-   - Member management
-   - Community rules and settings
+  - Create and manage threads/communities
+  - Moderator permissions
+  - Member management
+  - Community rules and settings
 
 6. **Messaging** (`messageController.js`)
-   - Direct messaging between users
-   - Message threads
-   - Read receipts
+  - Direct messaging between users
+  - Message threads
+  - Read receipts
 
 ### API Endpoints (Summary)
 
@@ -673,43 +672,42 @@ Protected routes check for authentication token and redirect to login if not aut
 ### Main Pages
 
 1. **Home** (`Home.jsx`)
-   - Displays all published blog posts in a grid layout
-   - Search functionality to filter posts
-   - Post cards show title, excerpt, author, and engagement metrics
-   - Click on a post to view full details
+  - Displays all published blog posts in a grid layout
+  - Search functionality to filter posts
+  - Post cards show title, excerpt, author, estimated reading time, and bookmark save/filter controls
+  - Click on a post to view full details
 
 2. **Login/Register** (`LogIn.jsx`, `Register.jsx`)
-   - Clean, centered glass-morphism UI design
-   - Form validation and error handling
-   - Automatic redirect to home upon successful authentication
-   - Stores JWT token in localStorage
+  - Clean, centered glass-morphism UI design
+  - Form validation and error handling
+  - Automatic redirect to home upon successful authentication
+  - Stores JWT token in localStorage
 
 3. **Create/Edit Post** (`CreatePost.jsx`)
-   - Rich text editor (React Quill) for content creation
-   - Fields for title, content, tips, learnings, code snippets
-   - Tag input for categorization
-   - Image upload support
-   - Draft saving functionality
-   - Edit mode pre-fills existing post data
+  - Rich text editor (React Quill) for content creation
+  - Fields for title, content, tips, learnings, code snippets
+  - Tag input for categorization
+  - Image upload support
+  - Draft saving functionality
+  - Edit mode pre-fills existing post data
 
 4. **Post Details** (`PostDetails.jsx`)
-   - Full post content with HTML rendering
-   - Author information and post metadata
-   - Upvote/downvote buttons
-   - Delete button (visible only to post author)
-   - Comment section (if implemented)
+  - Full post content with HTML rendering
+  - Author information and post metadata
+  - Upvote/downvote buttons
+  - Delete button (visible only to post author)
+  - Comment section
 
 5. **Profile** (`Profile.jsx`)
-   - User information display (name, email, bio, profile picture)
-   - Total post count
-   - Grid of all posts by the user
-   - Edit profile functionality (for own profile)
+  - User information display (name, email, bio, profile picture)
+  - Total post count
+  - Grid of all posts by the user
+  - Edit profile functionality (for own profile)
 
 ### UI/UX Features
 
 - **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
-- **Modern Aesthetics**: Glass-morphism effects, smooth animations, vibrant gradients
-- **Dark Theme**: Consistent dark color scheme throughout the application
+- **Modern Aesthetics**: Clean layouts, smooth transitions, and refined card spacing
 - **Loading States**: Visual feedback during API requests
 - **Error Handling**: User-friendly error messages
 - **Active Route Highlighting**: Navbar shows current page
@@ -723,9 +721,7 @@ The frontend communicates with the backend via Axios:
 const API_URL = 'http://localhost:8001/api';
 
 // Example request with authentication
-axios.get(`${API_URL}/posts`, {
-  headers: {
-    Authorization: `Bearer ${token}`
+axios.get(`${API_URL}/posts`, { headers: { Authorization: `Bearer ${token}`
   }
 });
 ```
@@ -754,122 +750,4 @@ The database consists of six main collections:
 MongoDB doesn't enforce relationships like SQL databases, but Mongoose provides reference-based relationships:
 
 - **References (ObjectId)**: Posts reference Users via `author` field
-- **Population**: Mongoose `.populate()` method fetches referenced documents
-- **Arrays of References**: Posts have arrays of User IDs for upvotes/downvotes
-- **Embedded Documents**: Threads have embedded subdocuments for rules and moderation logs
-
-### Indexes
-
-Performance-optimized indexes are created for:
-
-- **User email**: Unique index for fast login lookups
-- **Post search**: Text index on title, content, and tags for full-text search
-- **Thread slug**: Unique index for URL-friendly thread names
-- **Message threadKey**: Index for efficient message thread queries
-
-### Unique Constraints
-
-- **User email**: Must be unique across all users
-- **Thread name**: Must be unique across all threads
-- **Thread slug**: Must be unique for URL routing
-
-### Data Validation
-
-Mongoose schemas enforce data validation:
-
-- **Required fields**: username, email, password (User); title, content, author (Post)
-- **Type validation**: String, Number, Boolean, Date, ObjectId
-- **String constraints**: minlength, maxlength, trim, lowercase
-- **Enum validation**: Specific allowed values (e.g., report status, visibility)
-- **Custom validation**: Email format, password strength (via validator library)
-
-### Seeding & Initialization
-
-The `utils/seedMockData.js` script can populate the database with sample data for development and testing purposes.
-
-## Test Credentials
-
-For quick testing and evaluation, you can use the following pre-configured account:
-
-- **Email**: `test29@gmail.com`
-- **Password**: `290805`
-
-This test account has existing posts and profile data for demonstration purposes.
-
-## Team Members & Responsibilities
-
-LinkRead was developed by a team of four dedicated members, each contributing their expertise to different aspects of the project:
-
-### Ipshita Patel
-- Overall project coordination and documentation
-- Frontend development for core pages (Home, PostDetails, CreatePost, Profile)
-- UI/UX design decisions and component structure
-- Integration between frontend and backend APIs
-- README and project presentation structure
-- Testing and quality assurance
-
-### Kumar Manak
-- Backend development (Express routes and controllers)
-- User authentication and authorization logic
-- Post CRUD APIs (create, read, update, delete posts)
-- Middleware implementation (auth middleware, error handling)
-- Environment configuration and server setup
-- API endpoint design and implementation
-
-### Mayank Choudhary
-- Database design and schema modeling (MongoDB/Mongoose)
-- Entity-Relationship mapping and model relationships
-- Query optimization and data validation
-- Implementation of comments, likes, and engagement features
-- Database indexing and performance tuning
-- Support in backend testing and debugging
-
-### Rohit Dahiya
-- Frontend state management and API integration
-- Navbar component and authentication pages (Login/Register)
-- Routing flows and protected route implementation
-- Profile page data binding (user details and post counts)
-- Testing frontend flows and fixing UI bugs
-- Assistance in deployment steps and documentation
-
-## Future Scope
-
-LinkRead has significant potential for expansion and enhancement. Planned future improvements include:
-
-### Features
-- **Advanced Search & Filters**: Filter posts by date, popularity, tags, author
-- **Pagination**: Implement infinite scroll or page-based navigation for better performance
-- **Rich Media Support**: Video embeds, audio files, image galleries
-- **Social Features**: Follow users, personalized feed, notifications
-- **Bookmarks/Favorites**: Save posts for later reading
-- **Post Analytics**: View counts, engagement metrics, trending posts
-- **Email Notifications**: New comments, mentions, weekly digest
-- **Mobile App**: React Native version for iOS and Android
-
-### Technical Improvements
-- **Real-time Updates**: WebSocket integration for live comments and notifications
-- **Image Optimization**: Cloudinary or S3 integration for image hosting
-- **Caching**: Redis for session management and frequently accessed data
-- **Testing**: Unit tests (Jest), integration tests, E2E tests (Cypress)
-- **CI/CD Pipeline**: Automated testing and deployment
-- **Performance Monitoring**: Error tracking (Sentry), analytics (Google Analytics)
-- **SEO Optimization**: Server-side rendering, meta tags, sitemaps
-
-### Community & Moderation
-- **Enhanced Moderation Tools**: Automated spam detection, content filtering
-- **User Reputation System**: Karma points, badges, achievements
-- **Thread/Community Features**: Fully implement thread functionality
-- **Admin Dashboard**: Comprehensive admin panel for platform management
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-**Built with ❤️ by the LinkRead Team**
-
-For questions or support, please open an issue on GitHub or contact the development team.
-=======
-# LinkRead
->>>>>>> a4a4b431e401b3648714f7c5b5514bee2fa514dd
+- **Population**: Mongoose `.populate
