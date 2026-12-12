@@ -1,4 +1,6 @@
 # LinkRead - MERN Stack Blogging Platform
+## Live Demo
+[Visit LinkRead Live](https://link-read.vercel.app)
 
 A full-featured blogging and reading platform built with the MERN stack, enabling users to create, share, and engage with blog posts in a modern, responsive interface.
 
