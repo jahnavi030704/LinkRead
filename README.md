@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # LinkRead - MERN Stack Blogging Platform
 
 A full-featured blogging and reading platform built with the MERN stack, enabling users to create, share, and engage with blog posts in a modern, responsive interface.
@@ -869,3 +870,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 **Built with ❤️ by the LinkRead Team**
 
 For questions or support, please open an issue on GitHub or contact the development team.
+=======
+# LinkRead
+>>>>>>> a4a4b431e401b3648714f7c5b5514bee2fa514dd

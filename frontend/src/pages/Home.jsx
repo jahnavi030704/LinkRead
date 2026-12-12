@@ -3,11 +3,29 @@ import { Link } from "react-router-dom";
 import API_URL from "../api";
 import "../styles/Home.css";
 
+const SAVED_POSTS_KEY = "linkread_saved_posts";
+
 const stripHtmlTags = (html) => {
   if (!html) return "";
-  const div = document.createElement('div');
+  const div = document.createElement("div");
   div.innerHTML = html;
-  return div.textContent || div.innerText || '';
+  return div.textContent || div.innerText || "";
+};
+
+const getReadingTime = (html) => {
+  const words = stripHtmlTags(html).trim().split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(1, Math.ceil(words / 200));
+  return `${minutes} min read`;
+};
+
+const loadSavedIds = () => {
+  try {
+    const raw = localStorage.getItem(SAVED_POSTS_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
 };
 
 export default function Home() {
@@ -15,6 +33,8 @@ export default function Home() {
   const [popularPosts, setPopularPosts] = useState([]);
   const [search, setSearch] = useState("");
   const [selectedTag, setSelectedTag] = useState("");
+  const [savedIds, setSavedIds] = useState(loadSavedIds);
+  const [showSavedOnly, setShowSavedOnly] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -25,11 +45,11 @@ export default function Home() {
     if (query) url += `?${query}`;
 
     fetch(url)
-      .then(res => {
+      .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch posts");
         return res.json();
       })
-      .then(data => {
+      .then((data) => {
         if (Array.isArray(data)) {
           setPosts(data);
         } else {
@@ -37,7 +57,7 @@ export default function Home() {
         }
         setLoading(false);
       })
-      .catch(err => {
+      .catch((err) => {
         console.error("Failed to fetch posts", err);
         setError("Failed to load posts. Please check your connection.");
         setLoading(false);
@@ -48,12 +68,29 @@ export default function Home() {
     fetchPosts();
 
     fetch(`${API_URL}/posts/popular`)
-      .then(res => res.json())
-      .then(data => {
+      .then((res) => res.json())
+      .then((data) => {
         if (Array.isArray(data)) setPopularPosts(data);
       })
-      .catch(err => console.error("Failed to fetch popular posts", err));
+      .catch((err) => console.error("Failed to fetch popular posts", err));
   }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(SAVED_POSTS_KEY, JSON.stringify(savedIds));
+    } catch (err) {
+      console.error("Failed to persist saved posts", err);
+    }
+  }, [savedIds]);
+
+  const toggleSavePost = (postId, e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    setSavedIds((prev) =>
+      prev.includes(postId) ? prev.filter((id) => id !== postId) : [...prev, postId]
+    );
+  };
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -70,52 +107,16 @@ export default function Home() {
   const clearFilters = () => {
     setSearch("");
     setSelectedTag("");
+    setShowSavedOnly(false);
     fetchPosts();
   };
 
-  const handleDelete = async (postId, e) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (!window.confirm("Are you sure you want to delete this post?")) {
-      return;
-    }
-
-    const token = localStorage.getItem("token");
-    const res = await fetch(`${API_URL}/posts/${postId}`, {
-      method: "DELETE",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`
-      }
-    });
-
-    if (res.ok) {
-      alert("Post deleted successfully!");
-      fetchPosts();
-    } else {
-      const data = await res.json();
-      alert(data.message || "Failed to delete post.");
-    }
-  };
-
-  const getCurrentUserId = () => {
-    const token = localStorage.getItem("token");
-    if (!token) return null;
-    try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      return payload.id;
-    } catch (e) {
-      return null;
-    }
-  };
-
-  const currentUserId = getCurrentUserId();
+  const visiblePosts = showSavedOnly
+    ? posts.filter((post) => savedIds.includes(post._id))
+    : posts;
 
   return (
     <div className="home-wrapper">
-
-
       <section className="hero-section">
         <div className="container hero-container">
           <div className="hero-content">
@@ -134,58 +135,98 @@ export default function Home() {
       </section>
 
       <div className="container home-layout" id="posts">
-
         <div className="main-feed">
           <div className="feed-header">
             <h2>Recent Discussions</h2>
 
-            <form onSubmit={handleSearch} className="search-form">
-              <input
-                type="text"
-                placeholder="Search topics..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="input search-input"
-              />
-            </form>
+            <div className="feed-controls">
+              <button
+                type="button"
+                onClick={() => setShowSavedOnly((prev) => !prev)}
+                className={`saved-toggle-btn ${showSavedOnly ? "active" : ""}`}
+              >
+                {showSavedOnly ? "Showing Saved" : "Saved"} ({savedIds.length})
+              </button>
+
+              <form onSubmit={handleSearch} className="search-form">
+                <input
+                  type="text"
+                  placeholder="Search topics..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="input search-input"
+                />
+              </form>
+            </div>
           </div>
 
-          {selectedTag && (
+          {(selectedTag || showSavedOnly) && (
             <div className="active-filter">
-              <span>Filtered by: <span className="badge badge-primary">{selectedTag}</span></span>
-              <button onClick={clearFilters} className="btn-ghost btn-sm">Clear</button>
+              <span>
+                {selectedTag && (
+                  <>
+                    Filtered by: <span className="badge badge-primary">{selectedTag}</span>
+                  </>
+                )}
+                {selectedTag && showSavedOnly && " • "}
+                {showSavedOnly && <span>Bookmarked posts only</span>}
+              </span>
+              <button type="button" onClick={clearFilters} className="btn-ghost btn-sm">
+                Clear
+              </button>
             </div>
           )}
 
           {error && <div className="error-message">{error}</div>}
           {loading && <div className="loading-message">Loading posts...</div>}
-          {!loading && !error && posts.length === 0 && <div className="no-posts">No posts found.</div>}
+          {!loading && !error && visiblePosts.length === 0 && (
+            <div className="no-posts">
+              {showSavedOnly ? "No saved posts yet." : "No posts found."}
+            </div>
+          )}
 
           <div className="posts-grid">
-            {posts.map(post => (
-              <article key={post._id} className="card post-card">
-                <div className="post-header">
-                  <span className="post-author">@{post?.author?.username || 'Anonymous'}</span>
-                  <span className="post-date">{new Date(post.createdAt).toLocaleDateString()}</span>
-                </div>
-
-                <Link to={`/post/${post._id}`} className="post-link">
-                  <h3 className="post-title">{post.title}</h3>
-                  <p className="post-excerpt">
-                    {stripHtmlTags(post.content).substring(0, 120) || "No content preview available..."}...
-                  </p>
-                </Link>
-
-                <div className="post-footer">
-                  <div className="post-tags">
-                    {post.tags?.map(tag => (
-                      <span key={tag} className="tag-chip" onClick={() => handleTagClick(tag)}>#{tag}</span>
-                    ))}
+            {visiblePosts.map((post) => {
+              const isSaved = savedIds.includes(post._id);
+              return (
+                <article key={post._id} className="card post-card">
+                  <div className="post-header">
+                    <span className="post-author">@{post?.author?.username || "Anonymous"}</span>
+                    <div className="post-meta-right">
+                      <span className="post-date">{new Date(post.createdAt).toLocaleDateString()}</span>
+                      <span className="post-read-time">• {getReadingTime(post.content)}</span>
+                      <button
+                        type="button"
+                        onClick={(e) => toggleSavePost(post._id, e)}
+                        className={`bookmark-btn ${isSaved ? "saved" : ""}`}
+                        aria-label={isSaved ? "Remove bookmark" : "Save post"}
+                        title={isSaved ? "Saved" : "Save post"}
+                      >
+                        {isSaved ? "Saved" : "Save"}
+                      </button>
+                    </div>
                   </div>
-                  <Link to={`/post/${post._id}`} className="read-more">Read more →</Link>
-                </div>
-              </article>
-            ))}
+
+                  <Link to={`/post/${post._id}`} className="post-link">
+                    <h3 className="post-title">{post.title}</h3>
+                    <p className="post-excerpt">
+                      {stripHtmlTags(post.content).substring(0, 120) || "No content preview available..."}...
+                    </p>
+                  </Link>
+
+                  <div className="post-footer">
+                    <div className="post-tags">
+                      {post.tags?.map((tag) => (
+                        <span key={tag} className="tag-chip" onClick={() => handleTagClick(tag)}>
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+                    <Link to={`/post/${post._id}`} className="read-more">Read more →</Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
 
@@ -193,7 +234,7 @@ export default function Home() {
           <div className="glass-panel sidebar-panel">
             <h3>Trending Now </h3>
             <div className="popular-list">
-              {popularPosts.map(post => (
+              {popularPosts.map((post) => (
                 <div key={post._id} className="popular-item">
                   <Link to={`/post/${post._id}`}>
                     <h4>{post.title}</h4>
@@ -206,7 +247,6 @@ export default function Home() {
             </div>
           </div>
         </aside>
-
       </div>
     </div>
   );
